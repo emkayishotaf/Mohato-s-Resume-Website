@@ -526,6 +526,7 @@ function initPidSimulator() {
    6. CONTACT FORM SUBMIT & CUSTOM TOAST
    ========================================== */
 function initContactForm() {
+   const WEB3FORMS_ACCESS_KEY = "2d29ab90-fcb1-4910-801b-2d0cfc8acf6c";
     const form = document.getElementById('contact-form');
     if (!form) return;
     
