@@ -525,33 +525,78 @@ function initPidSimulator() {
 /* ==========================================
    6. CONTACT FORM SUBMIT & CUSTOM TOAST
    ========================================== */
+// CONFIGURATION: To receive messages silently directly to your email inbox:
+// 1. Visit https://web3forms.com/ and enter your email to get a free Access Key.
+// 2. Paste your Access Key string below (e.g. const WEB3FORMS_ACCESS_KEY = "abc-123-xyz";)
+const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE"; 
+
 function initContactForm() {
    const WEB3FORMS_ACCESS_KEY = "2d29ab90-fcb1-4910-801b-2d0cfc8acf6c";
     const form = document.getElementById('contact-form');
     if (!form) return;
     
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
         
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const subject = document.getElementById('subject').value;
-        const message = document.getElementById('message').value;
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
         
-        // Show glowing high-tech slide toast
-        showToast("TRANSMISSION ACTIVE", "Opening email client... Please click 'Send' to deliver.", "fa-solid fa-satellite-dish");
-        
-        // Prefilled mailto link
-        const mailtoLink = `mailto:kelvinmofo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Sender Name: " + name + "\nSender Email: " + email + "\n\nMessage:\n" + message)}`;
-        
-        // Clear form values
-        form.reset();
-        
-        // Redirect to local mail client after 1.2s
-        setTimeout(() => {
-            window.location.href = mailtoLink;
-        }, 1200);
+        // Check if user has configured the Web3Forms silent inbox key
+        if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_ACCESS_KEY_HERE") {
+            // Show loading status
+            showToast("TRANSMISSION ACTIVE", "Establishing uplink to mail server...", "fa-solid fa-satellite-dish");
+            
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_ACCESS_KEY,
+                        name: name,
+                        email: email,
+                        subject: `Portfolio Contact: ${subject}`,
+                        message: message
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.status === 200 && result.success) {
+                    showToast("MESSAGE TRANSMITTED", "Success! Your message was delivered directly to Mohato's inbox.", "fa-solid fa-circle-check");
+                    form.reset();
+                } else {
+                    throw new Error("API reported failure");
+                }
+            } catch (err) {
+                console.warn("Uplink failed, activating mailto fallback:", err);
+                triggerMailtoFallback(name, email, subject, message, form);
+            }
+        } else {
+            // No key configured, trigger default client fallback immediately
+            triggerMailtoFallback(name, email, subject, message, form);
+        }
     });
+}
+
+function triggerMailtoFallback(name, email, subject, message, formElement) {
+    // Show glowing high-tech slide toast for mailto fallback
+    showToast("UPLINK COMPLETED", "Opening local email client... Please click 'Send' to deliver.", "fa-solid fa-envelope-open-text");
+    
+    // Prefilled mailto link
+    const mailtoLink = `mailto:kelvinmofo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Sender Name: " + name + "\nSender Email: " + email + "\n\nMessage:\n" + message)}`;
+    
+    // Clear form values
+    formElement.reset();
+    
+    // Redirect to local mail client after 1.2s
+    setTimeout(() => {
+        window.location.href = mailtoLink;
+    }, 1200);
 }
 
 function showToast(title, message, iconClass = "fa-solid fa-bell") {
