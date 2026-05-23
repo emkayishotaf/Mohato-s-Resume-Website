@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional portfolio of Mohato Mofo, a motivated Mechatronics Engineering graduate specializing in industrial automation, PLC systems (Siemens S7-1200), and cyber-physical system integration.">
+    <meta name="keywords" content="Mechatronics, Automation, PLC, Siemens S7-1200, SolidWorks, Robotics, Control Systems, Mohato Mofo, Engineer Portfolio">
+    <meta name="author" content="Mohato Mofo">
+    <title>Mohato Mofo | Mechatronics & Automation Engineer</title>
+    
+    <!-- Icons and Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Custom Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Dynamic canvas background for network nodes -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                MOHATO MOFO <span class="logo-dot"></span>
+            </a>
+            <nav>
+                <ul id="nav-links">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#pid-sandbox" class="nav-link">PID Simulator</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div id="scroll-progress"></div>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="pre-title"><i class="fa-solid fa-microchip"></i> SYSTEM_INITIALIZATION: ACTIVE</span>
+                    <h1>Mohato Mofo<br><span class="gradient-text">Mechatronics Engineer</span></h1>
+                    <p>
+                        A motivated Mechatronics Engineering graduate with hands-on experience in industrial automation, 
+                        Siemens PLC control, mechanical CAD design, and cyber-physical systems integration. Dedicated to delivering practical, 
+                        data-driven solutions through robust engineering design and testing.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary"><i class="fa-regular fa-paper-plane"></i> Contact Me</a>
+                        <a href="Mohato_Mofo_CV_2.pdf" class="btn btn-secondary" download><i class="fa-solid fa-download"></i> Download CV</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="cyber-ring-container">
+                        <div class="cyber-ring"></div>
+                        <div class="cyber-ring-inner"></div>
+                        <div class="cyber-core">
+                            <i class="fa-solid fa-robot cyber-core-icon"></i>
+                            <span class="cyber-core-text">Mechatronics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & CAREER GOALS -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tagline">01 / Profile</span>
+                    <h2>About & <span>Career Goals</span></h2>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3><i class="fa-solid fa-compass"></i> Engineering Vision</h3>
+                        <p>
+                            Mechatronics is the bridge connecting physical machinery, advanced electronics, and intelligent software systems. 
+                            My passion lies in crafting high-efficiency automation designs that elevate industrial operations and optimize control loops.
+                        </p>
+                        <p>
+                            <strong>Career Goal:</strong> To begin my career as a Graduate Mechatronics Engineer, contributing to the development of 
+                            innovative automation and control systems, while advancing my skills in PLC programming, robotics, and cyber-physical systems integration.
+                        </p>
+                    </div>
+                    
+                    <div class="pillar-cards">
+                        <div class="pillar-card">
+                            <div class="pillar-icon"><i class="fa-solid fa-gears"></i></div>
+                            <div class="pillar-info">
+                                <h4>Mechanical CAD & FEA</h4>
+                                <p>SolidWorks modeling, structural design, product specs (PDS) methodology, and thermal/stress simulations.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="pillar-info">
+                                <h4>Electrical & PCB Design</h4>
+                                <p>Circuit simulations using Proteus, sensor and actuator integration, microcontrollers, and electrical power networks.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon"><i class="fa-solid fa-code"></i></div>
+                            <div class="pillar-info">
+                                <h4>Automation & Control Code</h4>
+                                <p>PLC logic implementation in Siemens TIA Portal (S7-1200), PID tuning, MATLAB/Simulink modeling, Python, and C++.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS MATRIX -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tagline">02 / Competency Matrix</span>
+                    <h2>Technical <span>Capabilities</span></h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="skills-filter">
+                    <button class="filter-btn active" data-filter="all">All Skills</button>
+                    <button class="filter-btn" data-filter="hardware">Hardware & CAD</button>
+                    <button class="filter-btn" data-filter="control">Control & Systems</button>
+                    <button class="filter-btn" data-filter="software">Programming & Softwares</button>
+                </div>
+
+                <div class="skills-grid" id="skills-matrix">
+                    <!-- PLC Skill -->
+                    <div class="skill-card" data-category="control">
+                        <div class="skill-card-header">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span class="skill-cat">Control</span>
+                        </div>
+                        <h3>PLC Programming</h3>
+                        <p>Programming Siemens S7-1200 controllers using TIA Portal. Knowledge of Ladder Logic, Function Block Diagrams, and structured design.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Siemens S7-1200</span>
+                            <span class="skill-tag">TIA Portal</span>
+                            <span class="skill-tag">Ladder Logic</span>
+                        </div>
+                    </div>
+
+                    <!-- SolidWorks -->
+                    <div class="skill-card" data-category="hardware">
+                        <div class="skill-card-header">
+                            <i class="fa-solid fa-drafting-compass"></i>
+                            <span class="skill-cat">Hardware</span>
+                        </div>
+                        <h3>SolidWorks & CAD</h3>
+                        <p>Extensive experience drafting components, complex assemblies, marine-environment mounting frames, and running structural FEA.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SolidWorks</span>
+                            <span class="skill-tag">AutoCAD</span>
+                            <span class="skill-tag">FEA Simulation</span>
+                        </div>
+                    </div>
+
+                    <!-- Control Theory -->
+                    <div class="skill-card" data-category="control">
+                        <div class="skill-card-header">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span class="skill-cat">Control</span>
+                        </div>
+                        <h3>Control Systems & PID</h3>
+                        <p>Designing dynamic feedback control loops. Dynamic tuning of Proportional-Integral-Derivative controllers using simulation software.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PID Loop Tuning</span>
+                            <span class="skill-tag">Ziegler-Nichols</span>
+                            <span class="skill-tag">MATLAB/Simulink</span>
+                        </div>
+                    </div>
+
+                    <!-- Robotics & ROS -->
+                    <div class="skill-card" data-category="control">
+                        <div class="skill-card-header">
+                            <i class="fa-solid fa-robot"></i>
+                            <span class="skill-cat">Control</span>
+                        </div>
+                        <h3>Robotics & ROS</h3>
+                        <p>Integrating sensors and actuators in mechanical structures, robot kinematics, and environment mapping with Robot Operating System (ROS).</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">ROS</span>
+                            <span class="skill-tag">Sensors/Actuators</span>
+                            <span class="skill-tag">Kinematics</span>
+                        </div>
+                    </div>
+
+                    <!-- Programming languages -->
+                    <div class="skill-card" data-category="software">
+                        <div class="skill-card-header">
+                            <i class="fa-solid fa-code"></i>
+                            <span class="skill-cat">Software</span>
+                        </div>
+                        <h3>Embedded Programming</h3>
+                        <p>Writing highly optimized code for embedded firmware, automation script development, and sensor interfaces.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Embedded Systems</span>
+                        </div>
+                    </div>
+
+                    <!-- Electrical & PCB -->
+                    <div class="skill-card" data-category="hardware">
+                        <div class="skill-card-header">
+                            <i class="fa-solid fa-wave-square"></i>
+                            <span class="skill-cat">Hardware</span>
+                        </div>
+                        <h3>PCB & Hardware Design</h3>
+                        <p>Schematic capture, circuit simulations, routing, electrical hardware integration, and PCB testing.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Proteus</span>
+                            <span class="skill-tag">PCB Routing</span>
+                            <span class="skill-tag">Circuit Analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & EDUCATION TIMELINE -->
+        <section id="timeline">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tagline">03 / Path</span>
+                    <h2>Education & <span>Experience</span></h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="timeline-container">
+                    
+                    <!-- Vac Work -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-card">
+                                <span class="timeline-date">01/2026 – 02/2026</span>
+                                <h3>Lesedi Energy Engineering</h3>
+                                <span class="timeline-subtitle">Vacation Work Student</span>
+                                <ul class="timeline-details">
+                                    <li>Gained hands-on industrial automation experience in engineering and automation workflows.</li>
+                                    <li>Supported engineering calculations and system design parameters.</li>
+                                    <li>Collaborated with multi-disciplinary engineers on electrical and automation solutions.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tshwane University of Technology -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-card">
+                                <span class="timeline-date">2022 – 2025</span>
+                                <h3>Tshwane University of Technology</h3>
+                                <span class="timeline-subtitle">BTech: Mechatronics Engineering</span>
+                                <ul class="timeline-details">
+                                    <li>Completed coursework in Control Systems Engineering, Process Automation, Digital Electronics, and Embedded Design.</li>
+                                    <li>Dissertation: Improving solar power generation on the Osiyeza solar-powered rowing boat.</li>
+                                    <li>Designed three solar panel mounting concepts (fixed, adjustable, retractable) for marine environments in SolidWorks.</li>
+                                    <li>Member of the South African Institution of Mechanical Engineering (SAIMechE) Union.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications & Credentials -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-card">
+                                <span class="timeline-date">Credentials & Certifications</span>
+                                <h3>Professional Milestones</h3>
+                                <span class="timeline-subtitle">Specialized Training</span>
+                                <ul class="timeline-details">
+                                    <li><strong>Siemens TIA-MICRO 1</strong> (S7-1200 MICRO Course Certificate)</li>
+                                    <li><strong>Siemens Mechatronics Systems Certification Program (SMSCP)</strong> Assistant</li>
+                                    <li><strong>ROS (Robot Operating System)</strong> Course Certificate</li>
+                                    <li><strong>IC3 (Internet and Computing Core Certification)</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAILED ACADEMIC PROJECTS -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tagline">04 / Portfolio Showcases</span>
+                    <h2>Featured <span>Engineering Projects</span></h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="projects-showcase">
+                    
+                    <!-- Project 1: Processing Station Control -->
+                    <div class="glass-panel project-card">
+                        <div class="project-header">
+                            <span class="proj-num">PROJECT_01</span>
+                            <span class="proj-badge">PLC Automation</span>
+                        </div>
+                        <h3>Processing Station Control</h3>
+                        <span class="thesis-meta">TUT University Design Project | 2025</span>
+                        <p class="desc">
+                            Designed and programmed a PLC-controlled processing station that automates hardware part handling, integrates multi-sensor feedback, 
+                            and drives electro-pneumatic actuators. Evaluated control cycle speeds, system failsafes, and implemented smooth manual/auto transitions.
+                        </p>
+                        
+                        <div class="project-specs">
+                            <h4>Technical Specifications:</h4>
+                            <ul>
+                                <li><i class="fa-solid fa-microchip"></i> Siemens S7-1200 PLC</li>
+                                <li><i class="fa-solid fa-bezier-curve"></i> Electro-Pneumatics</li>
+                                <li><i class="fa-solid fa-code-branch"></i> TIA Portal Logic</li>
+                                <li><i class="fa-solid fa-gauge"></i> Sensor Integration</li>
+                            </ul>
+                        </div>
+
+                        <div class="flowchart-container">
+                            <span class="flowchart-title"><i class="fa-solid fa-network-wired"></i> Control Sequence Logic Flow</span>
+                            <div class="flowchart-nodes">
+                                <div class="flow-node active-node" id="node-1">Part Sensor</div>
+                                <span class="flow-arrow"><i class="fa-solid fa-right-long"></i></span>
+                                <div class="flow-node" id="node-2">PLC Process</div>
+                                <span class="flow-arrow"><i class="fa-solid fa-right-long"></i></span>
+                                <div class="flow-node" id="node-3">Pneumatic Arm</div>
+                                <span class="flow-arrow"><i class="fa-solid fa-right-long"></i></span>
+                                <div class="flow-node" id="node-4">Ejector</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Osiyeza Solar Boat -->
+                    <div class="glass-panel project-card">
+                        <div class="project-header">
+                            <span class="proj-num">PROJECT_02</span>
+                            <span class="proj-badge">Renewable & CAD</span>
+                        </div>
+                        <h3>Osiyeza Solar Boat Mount</h3>
+                        <span class="thesis-meta">BTech Graduation Dissertation | 2025</span>
+                        <p class="desc">
+                            Engineered and evaluated three dynamic solar panel mounting systems (fixed, adjustable tilt, and retractable) to optimize solar energy 
+                            harnessing on the Osiyeza rowing boat in marine environments. Conducted finite element analysis (FEA) to confirm structure reliability under heavy wind loads.
+                        </p>
+                        
+                        <div class="project-specs">
+                            <h4>Technical Specifications:</h4>
+                            <ul>
+                                <li><i class="fa-solid fa-cubes"></i> SolidWorks 3D CAD</li>
+                                <li><i class="fa-solid fa-wind"></i> FEA Wind/Load Test</li>
+                                <li><i class="fa-solid fa-sun"></i> Renewable Power</li>
+                                <li><i class="fa-solid fa-compass-drafting"></i> PDS Methodology</li>
+                            </ul>
+                        </div>
+
+                        <div class="flowchart-container">
+                            <span class="flowchart-title"><i class="fa-solid fa-network-wired"></i> Design Iteration Process</span>
+                            <div class="flowchart-nodes">
+                                <div class="flow-node active-node" id="cad-1">PDS Setup</div>
+                                <span class="flow-arrow"><i class="fa-solid fa-right-long"></i></span>
+                                <div class="flow-node" id="cad-2">CAD Modeling</div>
+                                <span class="flow-arrow"><i class="fa-solid fa-right-long"></i></span>
+                                <div class="flow-node" id="cad-3">FEA Stress</div>
+                                <span class="flow-arrow"><i class="fa-solid fa-right-long"></i></span>
+                                <div class="flow-node" id="cad-4">Feasibility</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PID SIMULATOR SANDBOX -->
+        <section id="pid-sandbox">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tagline">05 / Interactive Laboratory</span>
+                    <h2>PID Controller <span>Tuning Sandbox</span></h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="glass-panel pid-grid">
+                    
+                    <div class="pid-visualiser-box">
+                        <div class="pid-canvas-container">
+                            <canvas id="pid-canvas"></canvas>
+                        </div>
+                        <div class="pid-legend">
+                            <div class="legend-item">
+                                <span class="legend-color sp"></span>
+                                <span>Set Point (Target)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color pv"></span>
+                                <span>Process Variable (System Output)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color co"></span>
+                                <span>Controller Output (Control Effort)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pid-controls">
+                        <div>
+                            <h3>PID Simulator</h3>
+                            <p class="intro-p">
+                                Adjust the sliders below to tune a heating element control system in real-time. 
+                                Watch how Proportional, Integral, and Derivative gains impact overshoot, rise time, and settling error.
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- P Slider -->
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-title">Proportional Gain <span>(Kp)</span></span>
+                                    <span class="slider-val" id="val-kp">2.0</span>
+                                </div>
+                                <input type="range" min="0" max="10" step="0.1" value="2.0" class="pid-slider" id="slider-p">
+                            </div>
+
+                            <!-- I Slider -->
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-title">Integral Gain <span>(Ki)</span></span>
+                                    <span class="slider-val" id="val-ki">0.5</span>
+                                </div>
+                                <input type="range" min="0" max="5" step="0.05" value="0.5" class="pid-slider" id="slider-i">
+                            </div>
+
+                            <!-- D Slider -->
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-title">Derivative Gain <span>(Kd)</span></span>
+                                    <span class="slider-val" id="val-kd">0.1</span>
+                                </div>
+                                <input type="range" min="0" max="2" step="0.02" value="0.1" class="pid-slider" id="slider-d">
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="slider-header" style="margin-bottom: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">Quick Presets:</span>
+                            <div class="preset-buttons">
+                                <button class="preset-btn" id="preset-unstable">Unstable (High Kp)</button>
+                                <button class="preset-btn" id="preset-sluggish">Sluggish (Low Kp/Ki)</button>
+                                <button class="preset-btn active" id="preset-tuned">Tuned (Ziegler-Nichols)</button>
+                            </div>
+                        </div>
+
+                        <div class="pid-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Rise Time</span>
+                                <span class="stat-val" id="stat-rise">1.4s</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Peak Overshoot</span>
+                                <span class="stat-val" id="stat-overshoot">8.2%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">System State</span>
+                                <span class="stat-val glow-text-cyan" id="stat-state" style="color: var(--accent-green);">STABLE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & CALL TO ACTION -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tagline">06 / Terminal</span>
+                    <h2>Get In <span>Touch</span></h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="contact-grid">
+                    
+                    <div class="contact-info">
+                        <div>
+                            <h3>Let's collaborate</h3>
+                            <p>
+                                I'm actively seeking Graduate Mechatronics Engineering positions, internship programs, and control/automation project collaborations. 
+                                Drop a message, email, or make a call, and I will get back to you immediately.
+                            </p>
+                        </div>
+
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="contact-text">
+                                    <h4>Phone</h4>
+                                    <p>+27 68 297 9537</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="contact-text">
+                                    <h4>Email</h4>
+                                    <p>kelvinmofo@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="contact-text">
+                                    <h4>Location</h4>
+                                    <p>Pretoria, Centurion, Gauteng 0183</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-socials">
+                            <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-github"></i></a>
+                            <a href="Mohato_Mofo_CV_2.pdf" class="social-btn" download title="Download Resume PDF"><i class="fa-solid fa-file-pdf"></i></a>
+                        </div>
+                        
+                        <!-- Mobile Scan Access QR Code Card -->
+                        <div class="contact-qr-card">
+                            <div class="qr-info">
+                                <h4>Scan for Mobile View</h4>
+                                <p>Open this portfolio instantly on your smartphone or tablet on this local network.</p>
+                            </div>
+                            <div class="qr-code-wrapper">
+                                <img id="qr-code-img" src="" alt="Mobile QR Code">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel">
+                        <form class="contact-form" id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" required placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" required placeholder="Mechatronics Opportunity / Inquiry">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="5" required placeholder="Write your message here..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mohato Mofo. Personalised Mechatronics Design. Made with <span><i class="fa-solid fa-heart"></i></span> and Automation.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
